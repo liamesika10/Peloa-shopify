@@ -1,0 +1,94 @@
+/* Peloa try-on — storefront styles. Scoped to .peloa-tryon so a merchant's
+   theme is never touched, and the dialog carries the Peloa brand. */
+
+.peloa-tryon { --peloa-accent: #6b46dc; --peloa-ink: #17171a; --peloa-line: #e6e6ea; }
+
+.peloa-tryon__cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; cursor: pointer; font: inherit; font-weight: 600;
+  background: var(--peloa-accent); color: #fff; border: 0; border-radius: 10px;
+  padding: 14px 20px; line-height: 1;
+  transition: filter .15s ease, transform .15s ease;
+}
+.peloa-tryon__cta:hover { filter: brightness(1.08); }
+.peloa-tryon__cta:active { transform: translateY(1px); }
+.peloa-tryon__mark { width: 20px; height: 20px; object-fit: contain; filter: brightness(0) invert(1); }
+.peloa-tryon__note { margin: 8px 0 0; font-size: 12px; opacity: .62; text-align: center; }
+
+/* ---- dialog ---- */
+.peloa-modal {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: grid; place-items: center; padding: 16px;
+  background: rgba(17, 17, 26, .55); backdrop-filter: blur(3px);
+}
+.peloa-modal[hidden] { display: none; }
+.peloa-modal__box {
+  width: min(560px, 100%); max-height: 92vh; overflow: auto;
+  background: #fff; color: var(--peloa-ink, #17171a);
+  border-radius: 18px; padding: 22px;
+  box-shadow: 0 24px 64px rgba(17, 17, 26, .28);
+  font-family: "Heebo", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.peloa-modal__head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.peloa-modal__head img { width: 24px; height: 24px; object-fit: contain; }
+.peloa-modal__head h2 { margin: 0; font-size: 19px; font-weight: 700; flex: 1; }
+.peloa-modal__x {
+  background: none; border: 0; cursor: pointer; font-size: 22px; line-height: 1;
+  width: 32px; height: 32px; border-radius: 8px; color: #6b6b75;
+}
+.peloa-modal__x:hover { background: #f4f4f6; color: #17171a; }
+.peloa-modal__intro { margin: 0 0 16px; font-size: 14px; color: #5c5c66; }
+
+.peloa-drop {
+  border: 1.5px dashed #d8d8de; border-radius: 14px; padding: 22px;
+  text-align: center; cursor: pointer; background: #fafafb;
+}
+.peloa-drop:hover { border-color: var(--peloa-accent); background: #f7f4fe; }
+.peloa-drop input { display: none; }
+.peloa-drop__label { font-weight: 600; font-size: 14px; }
+.peloa-drop__hint { font-size: 12.5px; color: #8a8a95; margin-top: 4px; }
+.peloa-drop img { max-height: 220px; border-radius: 10px; display: block; margin: 0 auto; }
+
+.peloa-consent {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin: 14px 0 4px; font-size: 13.5px; line-height: 1.5; cursor: pointer;
+}
+.peloa-consent input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--peloa-accent); flex: none; }
+.peloa-privacy { font-size: 12.5px; color: #8a8a95; margin: 6px 0 0; }
+
+.peloa-actions { display: flex; gap: 10px; margin-top: 18px; }
+.peloa-btn {
+  flex: 1; cursor: pointer; font: inherit; font-weight: 600; line-height: 1;
+  border-radius: 10px; padding: 13px 16px; border: 1px solid transparent;
+}
+.peloa-btn--primary { background: var(--peloa-accent); color: #fff; }
+.peloa-btn--primary:disabled { background: #ececef; color: #a0a0aa; cursor: not-allowed; }
+.peloa-btn--ghost { background: #fff; color: var(--peloa-ink); border-color: #d8d8de; }
+.peloa-btn--ghost:hover { background: #fafafb; }
+
+.peloa-result img { width: 100%; border-radius: 14px; display: block; }
+
+.peloa-error {
+  margin-top: 12px; font-size: 13px; border-radius: 10px; padding: 11px 13px;
+  background: #fdf3e5; color: #b45309;
+}
+
+/* ---- branded loader ---- */
+.peloa-load { display: grid; justify-items: center; gap: 12px; padding: 34px 0; }
+.peloa-load__ring { position: relative; width: 68px; height: 68px; display: grid; place-items: center; }
+.peloa-load__ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.peloa-load__ring circle { fill: none; stroke-width: 5; }
+.peloa-load__track { stroke: #e6e6ea; }
+.peloa-load__arc {
+  stroke: var(--peloa-accent); stroke-linecap: round;
+  stroke-dasharray: 70 213; transform-origin: 50% 50%;
+  animation: peloa-rot 1.15s linear infinite;
+}
+.peloa-load__ring img { width: 34px; height: 34px; object-fit: contain; animation: peloa-pulse 1.8s ease-in-out infinite; }
+.peloa-load__text { font-size: 14px; font-weight: 600; }
+@keyframes peloa-rot { to { transform: rotate(360deg); } }
+@keyframes peloa-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .72; transform: scale(.94); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .peloa-load__arc, .peloa-load__ring img { animation: none; }
+}

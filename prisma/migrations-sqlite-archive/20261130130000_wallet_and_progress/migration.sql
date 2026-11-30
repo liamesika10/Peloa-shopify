@@ -1,0 +1,8 @@
+-- AlterTable
+ALTER TABLE "Job" ADD COLUMN "done" INTEGER NOT NULL DEFAULT 0;
+
+-- CreateTable
+CREATE TABLE "Wallet" (
+    "shop" TEXT NOT NULL PRIMARY KEY,
+    "balance" INTEGER NOT NULL DEFAULT 0
+);

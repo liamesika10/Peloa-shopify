@@ -1,0 +1,7 @@
+api_version = "2026-10"
+
+[[extensions]]
+type = "theme"
+name = "Peloa Try-On"
+handle = "peloa-tryon"
+uid = "71d98238-4f27-a841-935b-750fee3155cb1b6ee358"

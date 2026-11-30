@@ -1,0 +1,149 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  // Postgres in every environment. SQLite was fine while this ran on one
+  // laptop, but a hosted container has no durable disk: a deploy would wipe
+  // every merchant's credits and purchase history with it.
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+// A shop-wide shoot: one brief, one set of backgrounds, many products. It fans
+// out into ordinary jobs, so the worker and the results screens need no special
+// case — a batch is only the thing that groups them.
+model Batch {
+  id           String   @id @default(cuid())
+  shop         String
+  brief        String
+  backgrounds  String
+  perProduct   Int
+  productCount Int
+  createdAt    DateTime @default(now())
+  jobs         Job[]
+
+  @@index([shop])
+}
+
+model Job {
+  id         String   @id @default(cuid())
+  shop       String
+  productId  String
+  shootType  String   @default("product")
+  background String
+  model      String
+  style      String   @default("clean")
+  angle      String   @default("front-full")
+  size       String
+  count      Int
+  prompt     String
+  batchId    String?
+  batch      Batch?   @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  status     String
+  done       Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  images JobImage[]
+}
+
+// One row per delivered image. Kept so the merchant can review a batch and
+// choose what to publish; the file itself lives in Shopify Files once published.
+model JobImage {
+  id          String   @id @default(cuid())
+  jobId       String
+  job         Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  sourceUrl   String
+  shopifyFileId String?
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([jobId])
+}
+
+// One row per completed Shopify charge, keyed by the charge's own id, so a
+// merchant reloading the return URL can never be credited twice.
+model Purchase {
+  id        String   @id
+  shop      String
+  plan      String
+  images    Int
+  createdAt DateTime @default(now())
+
+  @@index([shop])
+}
+
+// Per-shopper, per-day try-on count. Keyed by the browser id the storefront
+// sends, so one visitor cannot drain a merchant's balance in a sitting.
+model TryOnUsage {
+  id        String @id @default(cuid())
+  shop      String
+  visitorId String
+  day       String
+  count     Int    @default(0)
+
+  @@unique([shop, visitorId, day])
+}
+
+model Wallet {
+  shop    String @id
+  balance Int    @default(0)
+  // Try-ons are cheaper than generated images, so several of them consume one
+  // credit. This counts try-ons since the last credit was taken.
+  tryOnUnits Int @default(0)
+}
+
+// The merchant behind a shop. Email and phone are read from Shopify at install
+// so nothing is asked of the merchant up front; they confirm or correct them on
+// the account page, and a confirmation is required before the first purchase.
+model Merchant {
+  shop        String   @id
+  email       String?
+  phone       String?
+  // Set when the merchant has checked the details themselves. Until then the
+  // values are only what Shopify told us.
+  confirmedAt DateTime?
+  // The most credits a month that shopper try-ons may consume. Null means no
+  // ceiling. Without this a busy storefront can quietly spend the whole balance
+  // the merchant bought for photography.
+  tryOnCap    Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Credits consumed by shopper try-ons in a given calendar month, so the
+// merchant's ceiling can be checked without walking the usage history.
+model TryOnSpend {
+  id      String @id @default(cuid())
+  shop    String
+  month   String
+  credits Int    @default(0)
+
+  @@unique([shop, month])
+}

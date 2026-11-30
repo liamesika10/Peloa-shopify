@@ -1,0 +1,76 @@
+{% comment %}
+  Peloa try-on. The merchant drags this block wherever they want it on the
+  product page. It renders a branded button that opens the try-on dialog.
+{% endcomment %}
+
+{{ 'peloa-tryon.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="peloa-tryon"
+  data-peloa-tryon
+  data-product-id="{{ product.id | default: 0 }}"
+  data-variant-id="{{ product.selected_or_first_available_variant.id | default: 0 }}"
+  data-proxy="{{ shop.url }}/apps/peloa/tryon"
+  data-mark="{{ 'peloa-mark.png' | asset_url }}"
+  style="--peloa-accent: {{ block.settings.accent }};"
+  {{ block.shopify_attributes }}
+>
+  <button type="button" class="peloa-tryon__cta" data-peloa-open>
+    <img class="peloa-tryon__mark" src="{{ 'peloa-mark.png' | asset_url }}" alt="" width="20" height="20" loading="lazy">
+    <span>{{ block.settings.label | default: 'לראות את זה עליי' }}</span>
+  </button>
+
+  {% if block.settings.show_note %}
+    <p class="peloa-tryon__note">{{ 'peloa.privacy' | t }}</p>
+  {% endif %}
+
+  <script type="application/json" data-peloa-strings>
+    {
+      "title": {{ 'peloa.title' | t | json }},
+      "intro": {{ 'peloa.intro' | t | json }},
+      "consent": {{ block.settings.consent_text | default: 'אני מאשר/ת שהתמונה שלי תשמש ליצירת התצוגה הזו.' | json }},
+      "privacy": {{ 'peloa.privacy' | t | json }},
+      "choose": {{ 'peloa.choose' | t | json }},
+      "generate": {{ 'peloa.generate' | t | json }},
+      "working": {{ 'peloa.working' | t | json }},
+      "again": {{ 'peloa.again' | t | json }},
+      "add": {{ 'peloa.add' | t | json }},
+      "close": {{ 'peloa.close' | t | json }}
+    }
+  </script>
+</div>
+
+<script src="{{ 'peloa-tryon.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Peloa Try-On",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Button label",
+      "default": "לראות את זה עליי"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent colour",
+      "default": "#6b46dc"
+    },
+    {
+      "type": "textarea",
+      "id": "consent_text",
+      "label": "Consent text",
+      "default": "אני מאשר/ת שהתמונה שלי תשמש ליצירת התצוגה הזו."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "Show the privacy note under the button",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+{
+  "peloa": {
+    "name": "Peloa Try-On",
+    "button": "See it on me",
+    "title": "See it on you",
+    "intro": "Upload a photo of yourself and see how this item looks on you.",
+    "consent": "I agree that my photo will be used to create this preview.",
+    "privacy": "Your photo is not saved. It is used once to create the image and then dropped.",
+    "choose": "Choose a photo",
+    "generate": "Create preview",
+    "working": "Creating your preview",
+    "again": "Try another photo",
+    "add": "Add to cart",
+    "close": "Close"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "name": "Packshot Studio (dev)",
+  "handle": "",
+  "modules": [
+    {
+      "type": "events",
+      "handle": "2d865640-cb7f-390f-65f5-522a98e0002cdf837e21",
+      "uid": "2d865640-cb7f-390f-65f5-522a98e0002cdf837e21",
+      "assets": "2d865640-cb7f-390f-65f5-522a98e0002cdf837e21",
+      "target": "",
+      "config": {
+        "events": {
+          "api_version": "2026-10",
+          "subscription": [
+            {
+              "handle": "product-price-change",
+              "topic": "Product",
+              "actions": [
+                "update"
+              ],
+              "triggers": [
+                "product.variants.price",
+                "product.variants.compareAtPrice"
+              ],
+              "uri": "https://navy-identifying-impacts-whom.trycloudflare.com/webhooks/products/update",
+              "query": "  query product_variant_price_change($productId: ID!, $variantsId: ID!) {\n    product(id: $productId) {\n      id\n      title\n      status\n    }\n    productVariant(id: $variantsId) {\n      id\n      title\n      price\n      compareAtPrice\n    }\n  }\n  ",
+              "query_filter": "product.status:'ACTIVE'"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "privacy_compliance_webhooks",
+      "handle": "privacy_compliance_webhooks",
+      "uid": "privacy_compliance_webhooks",
+      "assets": "privacy_compliance_webhooks",
+      "target": "",
+      "config": {
+        "api_version": "2026-10",
+        "customers_redact_url": "https://navy-identifying-impacts-whom.trycloudflare.com/webhooks/customers/redact",
+        "customers_data_request_url": "https://navy-identifying-impacts-whom.trycloudflare.com/webhooks/customers/data_request",
+        "shop_redact_url": "https://navy-identifying-impacts-whom.trycloudflare.com/webhooks/shop/redact"
+      }
+    },
+    {
+      "type": "app_access",
+      "handle": "app_access",
+      "uid": "app_access",
+      "assets": "app_access",
+      "target": "",
+      "config": {
+        "scopes": "read_files,read_products,write_files,write_products",
+        "optional_scopes": [],
+        "use_legacy_install_flow": false,
+        "redirect_url_allowlist": [
+          "https://navy-identifying-impacts-whom.trycloudflare.com/auth/callback",
+          "https://navy-identifying-impacts-whom.trycloudflare.com/auth/shopify/callback",
+          "https://navy-identifying-impacts-whom.trycloudflare.com/api/auth/callback"
+        ]
+      }
+    },
+    {
+      "type": "webhooks",
+      "handle": "webhooks",
+      "uid": "webhooks",
+      "assets": "webhooks",
+      "target": "",
+      "config": {
+        "api_version": "2026-10"
+      }
+    },
+    {
+      "type": "app_proxy",
+      "handle": "app_proxy",
+      "uid": "app_proxy",
+      "assets": "app_proxy",
+      "target": "",
+      "config": {
+        "url": "https://navy-identifying-impacts-whom.trycloudflare.com/proxy",
+        "subpath": "peloa",
+        "prefix": "apps"
+      }
+    },
+    {
+      "type": "app_home",
+      "handle": "app_home",
+      "uid": "app_home",
+      "assets": "app_home",
+      "target": "",
+      "config": {
+        "app_url": "https://navy-identifying-impacts-whom.trycloudflare.com",
+        "embedded": true
+      }
+    },
+    {
+      "type": "branding",
+      "handle": "branding",
+      "uid": "branding",
+      "assets": "branding",
+      "target": "",
+      "config": {
+        "name": "Packshot Studio (dev)"
+      }
+    },
+    {
+      "type": "webhook_subscription",
+      "handle": "4103dafc7ac513f42a23183acf8fae610f56f29e",
+      "uid": "app/scopes_update::::/webhooks/app/scopes_update",
+      "assets": "app/scopes_update::::/webhooks/app/scopes_update",
+      "target": "",
+      "config": {
+        "topic": "app/scopes_update",
+        "api_version": "2026-10",
+        "uri": "https://navy-identifying-impacts-whom.trycloudflare.com/webhooks/app/scopes_update"
+      }
+    },
+    {
+      "type": "webhook_subscription",
+      "handle": "09711dbb6e24902b5a6cc0eb5164b8e4d2301cbf",
+      "uid": "app/uninstalled::::/webhooks/app/uninstalled",
+      "assets": "app/uninstalled::::/webhooks/app/uninstalled",
+      "target": "",
+      "config": {
+        "topic": "app/uninstalled",
+        "api_version": "2026-10",
+        "uri": "https://navy-identifying-impacts-whom.trycloudflare.com/webhooks/app/uninstalled"
+      }
+    }
+  ]
+}
